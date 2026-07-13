@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-us">
+  <head>
+    <title>React Basics</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev.days.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      let today = new Date();
+      const socksPack = 10;
+      const tShirt = 4;
+      const productCost = 2 * 4 + 10;
+      const shippingCost = 5;
+      console.log(productCost);
+      console.log(today.toDateString());
+      const div = (
+        <div>
+          <button>Good job!</button>
+          <p>My name is Odumamwen Evans Henry Aisiokuebor</p>
+          <section>
+            <h2>Products</h2>
+            <p>Cotton socks</p>
+            <p>
+              <span>Price:</span> <span>$10</span>
+            </p>
+            <button>Add to Cart</button>
+            <p>
+              <span>Two T-shirts:</span>
+              <span>8</span>
+            </p>
+            <button>Add to Cart</button>
+            <p>
+              <span>Product Cost:</span> <span>${productCost}</span>
+            </p>
+            <p>
+              <span>Shipping Cost:</span> <span>${shippingCost}</span>
+            </p>
+            <p>
+              <span>Total Cost: ${productCost + shippingCost}</span>
+            </p>
+          </section>
+          <p>Today is {today.toDateString()}</p>
+          <p>The time is {today.toLocaleTimeString()}</p>
+        </div>
+      );
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(div);
+    </script>
+  </body>
+</html>
