@@ -2,6 +2,67 @@
 <html lang="en-us">
   <head>
     <title>Chatbot</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f0f0;
+        margin: 0;
+        padding: 20px;
+        font-size: 16px;
+        font-family: Arial, sans-serif;
+      }
+      .input-container {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+      .send-btn {
+        background-color: #3f8a42;
+        color: white;
+        padding: 10px 20px;
+        margin-left: 10px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      .input-box {
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+        flex-grow: 1;
+      }
+      .chat-container {
+        max-width: 800px;
+        margin: 0 auto;
+        height: 100%;
+      }
+      .chat-message-robot {
+        display: flex;
+        align-items: right;
+        margin-bottom: 10px;
+      }
+      .chat-message-user {
+        display: flex;
+        align-items: right;
+        margin-bottom: 10px;
+        justify-content: flex-end;
+      }
+      .message-text {
+        background-color: #dfd5d5;
+        padding: 15px 20px;
+        border-radius: 8px;
+        max-width: 60%;
+        word-wrap: break-word;
+        margin: 0 6px;
+      }
+      .message-image {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+      }
+    </style>
   </head>
   <body>
     <div class="js-container"></div>
@@ -19,7 +80,10 @@
           setInputText(event.target.value);
         }
 
+        //const []
         async function sendMessage() {
+          setInputText(""); // Placed here to clean the
+          // input box immediately the message is sent.
           const newChatMessages = [
             ...chatMessages,
             {
@@ -33,6 +97,7 @@
 
           //const response = Chatbot.getResponse(inputText);
           const response = await Chatbot.getResponseAsync(inputText);
+
           setChatMessages([
             ...newChatMessages,
             {
@@ -41,8 +106,8 @@
               id: crypto.randomUUID(),
             },
           ]);
-
-          setInputText(""); // set the input box to empty string.
+          //setInputText("");
+          // Set the input box to empty
         }
 
         function handleKeyDown() {
@@ -53,16 +118,19 @@
           }
         }
         return (
-          <>
+          <div className="input-container">
             <input
               placeholder="Send a message to Chatbot"
               size="30"
               onChange={saveInputText}
               onKeyDown={handleKeyDown}
               value={inputText} // Controlled input.
+              className="input-box"
             />
-            <button onClick={sendMessage}>Send</button>
-          </>
+            <button onClick={sendMessage} className="send-btn">
+              Send
+            </button>
+          </div>
         );
       }
 
@@ -71,10 +139,10 @@
         // which check wether it's the robot or the user
         // and return the corresponding image and the message.
         return (
-          <div>
-            {sender === "robot" && <img src="images/robot.png" width="50" />}
-            {message}
-            {sender === "user" && <img src="images/user.png" width="50" />}
+          <div className={`chat-message-${sender}`}>
+            {sender === "robot" && <img src="images/robot.png" className="message-image" />}
+            <p className="message-text">{message}</p>
+            {sender === "user" && <img src="images/user.png" className="message-image" />}
           </div>
         );
       }
@@ -112,13 +180,13 @@
         //const [chatMessages, setChatMessages] = array;       // Array destructuring (same as the commented two lines of code above)
 
         return (
-          <>
+          <div className="chat-container">
             <ChatInput
               chatMessages={chatMessages}
               setChatMessages={setChatMessages}
             />
             <ChatMessages chatMessages={chatMessages} />
-          </>
+          </div>
         );
       }
       const container = document.querySelector(".js-container");
