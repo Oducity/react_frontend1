@@ -7,7 +7,7 @@
         font-family: Arial, sans-serif;
         background-color: #f0f0f0;
         margin: 0px;
-        padding: 20px;
+        /*padding: 20px;*/
         font-size: 16px;
       }
       .input-container {
@@ -35,6 +35,7 @@
       .chat-container {
         max-width: 800px;
         margin: 0 auto;
+        padding: 0 20px;
         height: 100vh;
         display: flex;
         flex-direction: column;
@@ -66,7 +67,14 @@
 
       .chat-messages-container {
         flex-grow: 1;
-        margin-bottom: 0px;
+        margin-bottom: 0;
+        padding: 10px 0;
+        overflow-y: scroll;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+      .chat-messages-container::-webkit-scrollbar {
+        display: none;
       }
     </style>
   </head>
@@ -158,10 +166,22 @@
       }
 
       function ChatMessages({ chatMessages }) {
+        // Applying react hooks (React.useRef) and save it to the chatMessagesRef variable to help reference the chat messages container div element
+        const chatMessagesRef = React.useRef(null);
+        // Applying react hooks (React.useEffect) to the chatMessages array variable passed as a prop from the App function
+        // To help auto scroll to the bottom of the chat messages container when a new message is added to the chatMessages array variable
+        React.useEffect(() => {
+          // Save the chat messages container div element to the containerElem variable
+          const containerElem = chatMessagesRef.current;
+          // Check if the chat messages container div element is not null
+          // Set the scrollTop property to the scrollHeight property of the chat messages container div element
+          containerElem &&
+            (containerElem.scrollTop = containerElem.scrollHeight);
+        }, [chatMessages]);
         // The following adds message and user to the array variable above
         // and systematically generate unique id to each array added
         return (
-          <div className="chat-messages-container">
+          <div className="chat-messages-container" ref={chatMessagesRef}>
             {chatMessages.map((chatMessage) => {
               return (
                 <ChatMessage
