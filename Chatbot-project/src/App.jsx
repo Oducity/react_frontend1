@@ -10,7 +10,8 @@ function App() {
   // of each array in the list to the chatMessages and setChatMessages variables
   const [chatMessages, setChatMessages] = useState([
     {
-      message: "Hello! I am a chatbot. How can I help you today?",
+      message:
+        "Hello! I am a chatbot. I can only do today's date, flip the coin and role a dice. Let's get started!",
       sender: "robot",
       id: crypto.randomUUID(),
     },
