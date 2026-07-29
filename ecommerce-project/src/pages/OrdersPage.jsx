@@ -1,10 +1,11 @@
-import "./header.css";
+import Header from "../components/Header.jsx";
 import "./OrdersPage.css";
 
 export function OrdersPage() {
   return (
     <>
       <title>Orders Page</title>
+      <Header />
       <div className="header">
         <div className="left-section">
           <a href="/" className="header-link">
