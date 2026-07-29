@@ -1,3 +1,4 @@
+import { NavLink } from "react-router-dom";
 import { Header } from "../components/Header";
 import "./TrackingPage.css";
 
@@ -9,9 +10,9 @@ export function TrackingPage() {
 
       <div className="tracking-page">
         <div className="order-tracking">
-          <a className="back-to-orders-link link-primary" href="/orders">
+          <NavLink to="/orders" className="back-to-orders-link link-primary">
             View all orders
-          </a>
+          </NavLink>
 
           <div className="delivery-date">Arriving on Monday, June 13</div>
 

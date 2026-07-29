@@ -147,3 +147,7 @@
   width: 26px;
   text-align: center;
 }
+
+.header .header-link.active {
+  border-bottom: 1px solid white;
+}
