@@ -30,7 +30,7 @@ export function Header({ cart }) {
         <NavLink to="/orders" className="orders-link header-link">
           <span className="orders-text">Orders</span>
         </NavLink>
-        <NavLink to="/" className="cart-link header-link">
+        <NavLink to="/checkout" className="cart-link header-link">
           <img className="cart-icon" src="images/icons/cart-icon.png" />
           <div className="cart-quantity">{totalQuantity}</div>
           <div className="cart-text">Cart</div>
