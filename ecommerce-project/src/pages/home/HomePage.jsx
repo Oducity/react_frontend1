@@ -1,8 +1,8 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
-import { Header } from "../components/Header";
-import { formatMoney } from "../utils/money.js";
-//import { products } from "../../starting-code/data/products";
+import { Header } from "../../components/Header.jsx";
+import { formatMoney } from "../../utils/money.js";
+//import { productsGrid } from "./productsGrid.jsx";
 import "./HomePage.css";
 
 export function HomePage({ cart }) {
