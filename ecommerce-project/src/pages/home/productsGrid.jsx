@@ -1,6 +1,6 @@
 import { formatMoney } from "../../utils/money.js";
 
-export function productsGrid({ products }) {
+export function ProductsGrid({ products }) {
   return (
     <div className="products-grid">
       {" "}
