@@ -18,6 +18,7 @@ function App() {
         const response = await axios.get(`/api/cart-items?expand=product`);
         setCart(response.data);
       } catch (error) {
+        alert("Error fetching cart items. Please try again later.");
         console.error("Error fetching cart items:", error);
       }
     };
@@ -28,6 +29,7 @@ function App() {
         const response = await axios.get(`/api/delivery-options`);
         setDeliveryOption(response.data);
       } catch (error) {
+        alert("Error fetching delivery options. Please try again later.");
         console.error("Error fetching delivery options:", error);
       }
     };
@@ -38,6 +40,7 @@ function App() {
         const response = await axios.get(`/api/payment-summary`);
         setPaymentSummary(response.data);
       } catch (error) {
+        alert("Error fetching payment summary. Please try again later.");
         console.error("Error fetching payment summary:", error);
       }
     };
