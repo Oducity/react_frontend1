@@ -13,19 +13,35 @@ function App() {
   const [deliveryOptions, setDeliveryOption] = useState([]);
   const [paymentSummary, setPaymentSummary] = useState([null]);
   useEffect(() => {
-    axios.get(`/api/cart-items?expand=product`).then((response) => {
-      setCart(response.data);
-    });
-  }, []);
+    const getCartData = async () => {
+      try {
+        const response = await axios.get(`/api/cart-items?expand=product`);
+        setCart(response.data);
+      } catch (error) {
+        console.error("Error fetching cart items:", error);
+      }
+    };
+    getCartData();
 
-  useEffect(() => {
-    axios.get(`/api/delivery-options`).then((response) => {
-      setDeliveryOption(response.data);
-    });
+    const getDeliveryOptions = async () => {
+      try {
+        const response = await axios.get(`/api/delivery-options`);
+        setDeliveryOption(response.data);
+      } catch (error) {
+        console.error("Error fetching delivery options:", error);
+      }
+    };
+    getDeliveryOptions();
 
-    axios.get(`/api/payment-summary`).then((response) => {
-      setPaymentSummary(response.data);
-    });
+    const getPaymentSummary = async () => {
+      try {
+        const response = await axios.get(`/api/payment-summary`);
+        setPaymentSummary(response.data);
+      } catch (error) {
+        console.error("Error fetching payment summary:", error);
+      }
+    };
+    getPaymentSummary();
   }, []);
 
   return (
