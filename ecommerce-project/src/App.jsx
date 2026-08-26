@@ -12,6 +12,7 @@ function App() {
   const [cart, setCart] = useState([]);
   const [deliveryOptions, setDeliveryOption] = useState([]);
   const [paymentSummary, setPaymentSummary] = useState([null]);
+
   useEffect(() => {
     const getCartData = async () => {
       try {
@@ -61,7 +62,10 @@ function App() {
         }
       />
       <Route path="/orders" element={<OrdersPage cart={cart} />} />
-      <Route path="/tracking" element={<TrackingPage />} />
+      <Route
+        path="tracking/:orderId/:productId"
+        element={<TrackingPage cart={cart} />}
+      />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );

@@ -3,12 +3,9 @@ import "./Header.css";
 
 export function Header({ cart }) {
   let totalQuantity = 0;
-  for (let i = 0; i < cart.length; i++) {
-    totalQuantity += cart[i].quantity;
-  }
-  //cart.forEach((cartItem) => {
-  //totalQuantity += cartItem.quantity;
-  //});
+  cart.forEach((cartItem) => {
+    totalQuantity += cartItem.quantity;
+  });
   return (
     <div className="header">
       <div className="left-section">

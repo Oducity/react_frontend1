@@ -8,10 +8,11 @@ export function DeliveryOptions({ cartItem, deliveryOptions }) {
         <div className="delivery-options-title">Choose a delivery option:</div>
 
         {deliveryOptions.map((deliveryOption) => {
-          let priceString = "FREE Shipping";
-          if (deliveryOption.priceCents > 0) {
-            priceString = `${formatMoney(deliveryOption.priceCents)} - Shipping`;
-          }
+          let shippingPrice = "FREE Shipping";
+          // Checks for delivery price and assign  delivery price if found
+          deliveryOption.priceCents > 0
+            ? (shippingPrice = `${formatMoney(deliveryOption.priceCents)} - Shipping`)
+            : "FREE Shipping";
           return (
             <div key={deliveryOption.id} className="delivery-option">
               <input
@@ -26,7 +27,7 @@ export function DeliveryOptions({ cartItem, deliveryOptions }) {
                     "dddd, MMMM D",
                   )}
                 </div>
-                <div className="delivery-option-price">{priceString}</div>
+                <div className="delivery-option-price"> {shippingPrice}</div>
               </div>
             </div>
           );

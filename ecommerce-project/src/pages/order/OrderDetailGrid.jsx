@@ -2,6 +2,9 @@ import { Fragment } from "react";
 import dayjs from "dayjs";
 
 export function OrderDetailGrid({ order }) {
+  console.log("OrderDetailGrid order:", order);
+  console.log(order.products[0].estimatedDeliveryTimeMs - order.orderTimeMs);
+  ///${order.id}/${ orderedProduct.productId }
   return (
     <div className="order-details-grid">
       {order.products.map((orderedProduct) => {
@@ -33,7 +36,7 @@ export function OrderDetailGrid({ order }) {
             </div>
 
             <div className="product-actions">
-              <a href="/tracking">
+              <a href={`/tracking/${order.id}/${orderedProduct.product.id}`}>
                 <button className="track-package-button button-secondary">
                   Track package
                 </button>
